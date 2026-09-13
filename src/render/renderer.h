@@ -68,7 +68,6 @@ public:
     // Frame buffer
     bool bindTextureAsFrameBuffer(TextureState * color_tex, TextureState * depth_tex = nullptr,
                                   glm::ivec4 viewport_size = glm::ivec4{0});
-    void unbindTexturesFromFrameBuffer() const;
     void bindDefaultFbo();
 
     void enableClipPlane(uint32_t plane_num, glm::vec4 const & plane) const;
@@ -111,6 +110,8 @@ public:
     WireState    getWireState() const { return m_wire; }
 
 private:
+    void unbindTexturesFromFrameBuffer() const;
+
     void commitAlphaState() const;
     void commitCullState() const;
     void commitDepthState() const;

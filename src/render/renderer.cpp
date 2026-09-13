@@ -749,6 +749,7 @@ void RendererBase::enableTextureCoordGeneration(std::uint32_t slot_num, uint32_t
     assert(slot_num < m_texture_slots.size());
 
     TextureSlot const & slot = m_texture_slots[slot_num];
+
     assert(slot.projector != nullptr);
 
     glActiveTexture(GL_TEXTURE0 + slot_num);
@@ -914,12 +915,11 @@ bool RendererBase::bindTextureAsFrameBuffer(TextureState * color_tex, TextureSta
             return false;
     }
 
-    unbindTexturesFromFrameBuffer();
-
     uint32_t loc_width  = 0;
     uint32_t loc_height = 0;
 
     glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, m_custom_fbo);
+    unbindTexturesFromFrameBuffer();
 
     if(color_tex != nullptr)
     {
@@ -973,6 +973,8 @@ bool RendererBase::bindTextureAsFrameBuffer(TextureState * color_tex, TextureSta
 
     if(depth_tex != nullptr)
     {
+        assert(depth_tex->m_format == TextureState::Format::DEPTH);
+
         GLint const internal_format =
             g_texture_gl_formats[static_cast<uint32_t>(depth_tex->m_format)].gl_internal_format;
         uint32_t const input_format =
