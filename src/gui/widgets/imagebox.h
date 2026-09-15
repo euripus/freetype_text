@@ -9,8 +9,10 @@ public:
     ImageBox(WidgetDesc const & desc, UIWindow & owner);
 
 private:
+    Texture m_texture;
+
     void subClassFillTexturedQuads(
-        std::vector<std::pair<VertexBuffer, Texture *>> & textured_quads) const override;
+        std::vector<std::pair<VertexBuffer, Texture const *>> & textured_quads) const override;
     void subClassUpdate(float time, bool check_cursor) override;
 };
 

@@ -18,8 +18,8 @@ class Widget
 {
 private:
     virtual void subClassFillTextBuffer(ColorMap::ColoredTextBuffers & text) const {}
-    virtual void
-        subClassFillTexturedQuads(std::vector<std::pair<VertexBuffer, Texture *>> & textured_quads) const
+    virtual void subClassFillTexturedQuads(
+        std::vector<std::pair<VertexBuffer, Texture const *>> & textured_quads) const
     {}
     virtual void subClassUpdate(float time, bool check_cursor) {}
 

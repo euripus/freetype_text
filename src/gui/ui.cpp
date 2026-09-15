@@ -90,6 +90,23 @@ void UI::draw(RendererBase & render)
     render.unbindVertexBuffer();
     render.unbindAndClearSlots();
 
+    // draw textured quads
+    for(auto const & [vb, tex]: m_external_textured_regions)
+    {
+        slot.coord_source      = TextureSlot::TexCoordSource::TEX_COORD_BUFFER;
+        slot.tex_channel_num   = 0;
+        slot.texture_state     = &tex->texture_state;
+        slot.projector         = nullptr;
+        slot.combine_mode.mode = CombineStage::CombineMode::MODULATE;
+
+        render.addTextureSlot(slot);
+        render.bindSlots();
+        render.bindVertexBuffer(&vb);
+        render.draw(vb);
+        render.unbindVertexBuffer();
+        render.unbindAndClearSlots();
+    }
+
     // draw text
     for(auto & [color, text_buf]: m_colored_text_buffers)
     {
