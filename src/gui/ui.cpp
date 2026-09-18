@@ -31,12 +31,39 @@ void UI::clearAndFillBuffers(RefToDrawData draw_data) const
     {
         text_buf.clear();
     }
-    draw_data.textured_quads.clear();
+
+    for(auto & [vb, tex]: draw_data.textured_quads)
+    {
+        vb.clear();
+        tex = nullptr;
+    }
 
     for(auto const & ptr: m_windows)
     {
         ptr->fillBuffers(draw_data);
     }
+}
+
+std::pair<VertexBuffer, Texture const *> &
+    UI::GetOrCreateTexQuadPair(std::vector<std::pair<VertexBuffer, Texture const *>> & pool)
+{
+    if(!pool.empty())
+    {
+        for(uint32_t i = 0; i < pool.size(); ++i)
+        {
+            if(pool[i].second == nullptr)
+            {
+                return pool[i];
+            }
+        }
+    }
+
+    pool.push_back(std::pair<VertexBuffer, Texture const *>{
+        VertexBuffer{VertexBuffer::pos_tex, 1},
+        {nullptr}
+    });
+
+    return pool.back();
 }
 
 bool UI::init(RendererBase & render)
@@ -83,6 +110,7 @@ void UI::draw(RendererBase & render)
     slot.texture_state     = getUIImageAtlas().getAtlasTextureState();
     slot.projector         = nullptr;
     slot.combine_mode.mode = CombineStage::CombineMode::MODULATE;
+
     render.addTextureSlot(slot);
     render.bindSlots();
     render.bindVertexBuffer(&m_win_buf);
@@ -91,8 +119,10 @@ void UI::draw(RendererBase & render)
     render.unbindAndClearSlots();
 
     // draw textured quads
-    for(auto const & [vb, tex]: m_external_textured_regions)
+    for(auto & [vb, tex]: m_external_textured_regions)
     {
+        render.uploadBuffer(vb);
+
         slot.coord_source      = TextureSlot::TexCoordSource::TEX_COORD_BUFFER;
         slot.tex_channel_num   = 0;
         slot.texture_state     = &tex->texture_state;
@@ -118,6 +148,7 @@ void UI::draw(RendererBase & render)
         slot.texture_state     = getFontImageAtlas().getAtlasTextureState();
         slot.projector         = nullptr;
         slot.combine_mode.mode = CombineStage::CombineMode::MODULATE;
+
         render.addTextureSlot(slot);
         render.bindSlots();
         render.bindVertexBuffer(&text_buf);

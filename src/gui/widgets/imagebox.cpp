@@ -1,4 +1,5 @@
 #include "imagebox.h"
+#include "../ui.h"
 
 ImageBox::ImageBox(WidgetDesc const & desc, UIWindow & owner)
     : Widget(desc, owner)
@@ -16,10 +17,12 @@ void ImageBox::subClassFillTexturedQuads(
     float s1 = 1.f;
     float t1 = 1.f;
 
-    VertexBuffer vb;
-    Add2DRectangle(vb, x0, y0, x1, y1, s0, t0, s1, t1);
+    auto & pair = UI::GetOrCreateTexQuadPair(textured_quads);
 
-    textured_quads.push_back(std::pair<VertexBuffer, Texture const *>{vb, &m_texture});
+    Add2DRectangle(pair.first, x0, y0, x1, y1, s0, t0, s1, t1);
+    pair.second = &m_texture;
+
+    textured_quads.push_back(pair);
 }
 
 void ImageBox::subClassUpdate(float time, bool check_cursor) {}

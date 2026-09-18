@@ -44,6 +44,8 @@ public:
 
     // private
     void clearAndFillBuffers(RefToDrawData draw_data) const;
+    static std::pair<VertexBuffer, Texture const *> &
+        GetOrCreateTexQuadPair(std::vector<std::pair<VertexBuffer, Texture const *>> & pool);
 
     Input *      m_input = nullptr;
     FileSystem & m_fsys;
