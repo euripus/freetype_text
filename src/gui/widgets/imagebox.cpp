@@ -6,7 +6,7 @@ ImageBox::ImageBox(WidgetDesc const & desc, UIWindow & owner)
 {}
 
 void ImageBox::subClassFillTexturedQuads(
-    std::vector<std::pair<VertexBuffer, Texture const *>> & textured_quads) const
+    std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads) const
 {
     float x0 = m_pos.x;
     float y0 = m_pos.y;
@@ -20,9 +20,7 @@ void ImageBox::subClassFillTexturedQuads(
     auto & pair = UI::GetOrCreateTexQuadPair(textured_quads);
 
     Add2DRectangle(pair.first, x0, y0, x1, y1, s0, t0, s1, t1);
-    pair.second = &m_texture;
-
-    textured_quads.push_back(pair);
+    pair.second = &m_texture_state;
 }
 
 void ImageBox::subClassUpdate(float time, bool check_cursor) {}

@@ -88,6 +88,29 @@ struct TextureState
     uint32_t     m_render_id = 0;
 };
 
+struct Texture
+{
+    enum class MemoryState
+    {
+        NONE,
+        CPU_MEMORY,
+        GPU_MEMORY,
+        CPU_GPU_MEMORY
+    };
+
+    MemoryState                   memory_state = MemoryState::NONE;
+    tex::ImageData                image_data;
+    std::array<tex::ImageData, 6> cube_map_faces;
+    TextureState                  texture_state;
+    bool                          is_cube_map = false;
+
+    bool loadImageDataFromFile(std::string const & fname, RendererBase const & render);
+    bool loadImageDataFromFile(BaseFile const & file, RendererBase const & render);
+    void loadImageData(RendererBase const & render);
+
+    bool loadCubeMapFromFiles(std::array<char const *, 6> const & fnames, RendererBase const & render);
+};
+
 struct Light
 {
     enum class LightType
@@ -221,29 +244,6 @@ struct TextureSlot
 
     TextureState const *     texture_state = nullptr;
     TextureProjector const * projector     = nullptr;
-};
-
-struct Texture
-{
-    enum class MemoryState
-    {
-        NONE,
-        CPU_MEMORY,
-        GPU_MEMORY,
-        CPU_GPU_MEMORY
-    };
-
-    MemoryState                   memory_state = MemoryState::NONE;
-    tex::ImageData                image_data;
-    std::array<tex::ImageData, 6> cube_map_faces;
-    TextureState                  texture_state;
-    bool                          is_cube_map = false;
-
-    bool loadImageDataFromFile(std::string const & fname, RendererBase const & render);
-    bool loadImageDataFromFile(BaseFile const & file, RendererBase const & render);
-    void loadImageData(RendererBase const & render);
-
-    bool loadCubeMapFromFiles(std::array<char const *, 6> const & fnames, RendererBase const & render);
 };
 
 #endif

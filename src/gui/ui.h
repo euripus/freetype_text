@@ -14,9 +14,9 @@ struct Texture;
 
 struct RefToDrawData
 {
-    VertexBuffer &                                          background;
-    ColorMap::ColoredTextBuffers &                          text;
-    std::vector<std::pair<VertexBuffer, Texture const *>> & textured_quads;
+    VertexBuffer &                                               background;
+    ColorMap::ColoredTextBuffers &                               text;
+    std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads;
 };
 
 class UI
@@ -44,8 +44,8 @@ public:
 
     // private
     void clearAndFillBuffers(RefToDrawData draw_data) const;
-    static std::pair<VertexBuffer, Texture const *> &
-        GetOrCreateTexQuadPair(std::vector<std::pair<VertexBuffer, Texture const *>> & pool);
+    static std::pair<VertexBuffer, TextureState const *> &
+        GetOrCreateTexQuadPair(std::vector<std::pair<VertexBuffer, TextureState const *>> & pool);
 
     Input *      m_input = nullptr;
     FileSystem & m_fsys;
@@ -61,7 +61,7 @@ public:
     mutable VertexBuffer                 m_win_buf;
     mutable ColorMap::ColoredTextBuffers m_colored_text_buffers =
         ColorMap::ColoredTextBuffers{ColorMap::EpsilonLessVec4(0.001f)};
-    mutable std::vector<std::pair<VertexBuffer, Texture const *>> m_external_textured_regions;
+    mutable std::vector<std::pair<VertexBuffer, TextureState const *>> m_external_textured_regions;
 
     std::vector<std::unique_ptr<UIWindow>> m_windows;
     std::vector<std::vector<UIWindow *>>   m_layers;

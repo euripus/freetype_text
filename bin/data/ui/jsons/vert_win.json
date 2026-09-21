@@ -175,6 +175,20 @@
                      "text_horizontal":"left"
                   }
                ]
+            },
+            {
+               "minimal_size":[ 256, 256 ],
+               "type":"ImageBox",
+               "stretch":0,
+               "visible":true,
+               "region_name":"",
+               "id_name":"ui_atlas_tex",
+               "align_horizontal":"left",
+               "align_vertical":"bottom",
+               "font":"liberation",
+               "font_size":24,
+               "static_text":"y",
+               "text_horizontal":"left"
             }
          ]
       },

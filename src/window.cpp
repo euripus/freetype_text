@@ -6,6 +6,7 @@
 
 #include "gui/widgets/button.h"
 #include "gui/widgets/text_box.h"
+#include "gui/widgets/imagebox.h"
 #include "gui/ui.h"
 #include "input/inputglfw.h"
 #include "render/renderer.h"
@@ -218,6 +219,10 @@ void Window::initScene()
     if(auto * button = m_win->getWidgetFromID<Button>("button_close"); button != nullptr)
     {
         button->setCallback([this] { m_running = false; });
+    }
+    if(auto * atlas_image = m_win->getWidgetFromID<ImageBox>("ui_atlas_tex"); atlas_image != nullptr)
+    {
+        atlas_image->setTextureState(*m_ui_ptr->getUIImageAtlas().getAtlasTextureState());
     }
 
     m_win->show();

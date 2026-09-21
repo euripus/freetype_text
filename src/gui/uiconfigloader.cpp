@@ -6,6 +6,7 @@
 #include "./widgets/text_box.h"
 #include "./widgets/button.h"
 #include "./widgets/partofuiatlasimage.h"
+#include "./widgets/imagebox.h"
 #include <boost/json.hpp>
 
 Glyph::OutlineType FontDataDesc::GetOutlineTypeFromString(std::string_view str_outline)
@@ -278,6 +279,12 @@ std::unique_ptr<Widget> WidgetDesc::GetWidgetFromDesc(WidgetDesc const & desc, U
         case ElementType::Button:
         {
             result = std::make_unique<Button>(desc, owner);
+
+            break;
+        }
+        case ElementType::ImageBox:
+        {
+            result = std::make_unique<ImageBox>(desc, owner);
 
             break;
         }

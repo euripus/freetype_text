@@ -8,11 +8,14 @@ class ImageBox : public Widget
 public:
     ImageBox(WidgetDesc const & desc, UIWindow & owner);
 
+    void           setTextureState(TextureState tex_state) { std::swap(tex_state, m_texture_state); }
+    TextureState * getTextureState() { return &m_texture_state; }
+
 private:
-    Texture m_texture;
+    TextureState m_texture_state;
 
     void subClassFillTexturedQuads(
-        std::vector<std::pair<VertexBuffer, Texture const *>> & textured_quads) const override;
+        std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads) const override;
     void subClassUpdate(float time, bool check_cursor) override;
 };
 

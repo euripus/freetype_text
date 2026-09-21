@@ -44,8 +44,8 @@ void UI::clearAndFillBuffers(RefToDrawData draw_data) const
     }
 }
 
-std::pair<VertexBuffer, Texture const *> &
-    UI::GetOrCreateTexQuadPair(std::vector<std::pair<VertexBuffer, Texture const *>> & pool)
+std::pair<VertexBuffer, TextureState const *> &
+    UI::GetOrCreateTexQuadPair(std::vector<std::pair<VertexBuffer, TextureState const *>> & pool)
 {
     if(!pool.empty())
     {
@@ -58,7 +58,7 @@ std::pair<VertexBuffer, Texture const *> &
         }
     }
 
-    pool.push_back(std::pair<VertexBuffer, Texture const *>{
+    pool.push_back(std::pair<VertexBuffer, TextureState const *>{
         VertexBuffer{VertexBuffer::pos_tex, 1},
         {nullptr}
     });
@@ -125,7 +125,7 @@ void UI::draw(RendererBase & render)
 
         slot.coord_source      = TextureSlot::TexCoordSource::TEX_COORD_BUFFER;
         slot.tex_channel_num   = 0;
-        slot.texture_state     = &tex->texture_state;
+        slot.texture_state     = tex;
         slot.projector         = nullptr;
         slot.combine_mode.mode = CombineStage::CombineMode::MODULATE;
 
