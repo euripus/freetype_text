@@ -41,7 +41,7 @@ public:
                      uint32_t num_verts) const;
 
     // Textures
-    void          createTexture(TextureState & tex) const;
+    void          createTexture(TextureState & tex, bool is_empty = false) const;
     void          uploadTextureData(TextureState & tex, tex::ImageData const & tex_data,
                                     TextureState::CubeFace face = TextureState::CubeFace::POS_X) const;
     void          destroyTexture(TextureState & tex) const;

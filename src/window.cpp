@@ -211,6 +211,11 @@ void Window::initScene()
     else
         throw std::runtime_error{"Failed to parse sample UI window"};
 
+    if(!m_win->renderInit(*m_render_ptr))
+    {
+        throw std::runtime_error{"Failed to load sample UI window"};
+    }
+
     // setup buttons
     if(auto * button = m_win->getWidgetFromID<Button>("button_ok"); button != nullptr)
     {
@@ -220,9 +225,9 @@ void Window::initScene()
     {
         button->setCallback([this] { m_running = false; });
     }
-    if(auto * atlas_image = m_win->getWidgetFromID<ImageBox>("ui_atlas_tex"); atlas_image != nullptr)
+    if(auto * image_box = m_win->getWidgetFromID<ImageBox>("ui_atlas_tex"); image_box != nullptr)
     {
-        atlas_image->setTextureState(*m_ui_ptr->getUIImageAtlas().getAtlasTextureState());
+        m_rendered_scene = image_box->getTextureState();
     }
 
     m_win->show();
@@ -278,6 +283,44 @@ void Window::draw()
     // unbind lights
     // render ui dinamic textures
     // render ui
+
+    // render to texture
+    if(m_rendered_scene != nullptr && m_render_ptr->bindTextureAsFrameBuffer(m_rendered_scene))
+    {
+        prj_mtx = glm::perspective(glm::radians(45.0f), 1.f, 0.1f, 100.0f);
+        m_render_ptr->setMatrix(RendererBase::MatrixType::PROJECTION, prj_mtx);
+        mtx = glm::translate(glm::mat4(1.0f), {0.0f, 0.0f, -3.0f});
+        mtx = glm::rotate(mtx, glm::radians(60.0f), {0.0f, 1.0f, 0.0f});
+        m_render_ptr->setMatrix(RendererBase::MatrixType::MODELVIEW, mtx);
+
+        m_render_ptr->setClearColor(ColorMap::gray);
+        m_render_ptr->clearColorBuffer();
+        m_render_ptr->clearDepthBuffer();
+
+        m_render_ptr->bindLights();
+
+        slot.coord_source      = TextureSlot::TexCoordSource::TEX_COORD_BUFFER;
+        slot.tex_channel_num   = 0;
+        slot.texture_state     = &m_base_texture.texture_state;
+        slot.projector         = nullptr;
+        slot.combine_mode.mode = CombineStage::CombineMode::MODULATE;
+        m_render_ptr->addTextureSlot(slot);
+        m_render_ptr->bindSlots();
+        m_render_ptr->bindVertexBuffer(&m_pyramid);
+        m_render_ptr->draw(m_pyramid);
+        m_render_ptr->unbindVertexBuffer();
+        m_render_ptr->unbindAndClearSlots();
+
+        m_render_ptr->unbindLights();
+
+        m_render_ptr->setIdentityMatrix(RendererBase::MatrixType::MODELVIEW);
+        m_render_ptr->setIdentityMatrix(RendererBase::MatrixType::PROJECTION);
+        // m_render_ptr->unbindTexturesFromFrameBuffer();
+        m_render_ptr->bindDefaultFbo();
+    }
+
+    m_render_ptr->setClearColor(ColorMap::navy);
+
     m_render_ptr->clearBuffers();
 
     prj_mtx = glm::perspective(

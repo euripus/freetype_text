@@ -70,6 +70,18 @@ void Widget::move(glm::vec2 const & new_origin)
         ch->move(new_origin);
 }
 
+bool Widget::renderInit(RendererBase & render)
+{
+    bool result = true;
+
+    for(auto & ch: m_children)
+        result &= ch->renderInit(render);
+
+    result &= subClassRenderInit(render);
+
+    return result;
+}
+
 void Widget::addWidget(std::unique_ptr<Widget> widget)
 {
     assert(m_type == ElementType::VerticalLayoutee || m_type == ElementType::HorizontalLayoutee);

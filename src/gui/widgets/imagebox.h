@@ -17,6 +17,7 @@ private:
     void subClassFillTexturedQuads(
         std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads) const override;
     void subClassUpdate(float time, bool check_cursor) override;
+    bool subClassRenderInit(RendererBase & render) override;
 };
 
 #endif   // IMAGEBOX_H

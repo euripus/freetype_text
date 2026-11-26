@@ -1,9 +1,21 @@
 #include "imagebox.h"
 #include "../ui.h"
+#include "../../render/renderer.h"
 
 ImageBox::ImageBox(WidgetDesc const & desc, UIWindow & owner)
     : Widget(desc, owner)
-{}
+{
+    m_texture_state.m_type        = TextureState::Type::TEXTURE_2D;
+    m_texture_state.m_format      = TextureState::Format::R8G8B8A8;
+    m_texture_state.m_width       = 512;   // TODO: set texture size throughthout json config
+    m_texture_state.m_height      = 512;
+    m_texture_state.m_gen_mips    = false;
+    m_texture_state.m_sampler.max = TextureState::Filter::LINEAR;
+    m_texture_state.m_sampler.min = TextureState::Filter::LINEAR;
+    m_texture_state.m_sampler.r   = TextureState::Wrap::CLAMP_TO_EDGE;
+    m_texture_state.m_sampler.s   = TextureState::Wrap::CLAMP_TO_EDGE;
+    m_texture_state.m_sampler.t   = TextureState::Wrap::CLAMP_TO_EDGE;
+}
 
 void ImageBox::subClassFillTexturedQuads(
     std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads) const
@@ -24,3 +36,10 @@ void ImageBox::subClassFillTexturedQuads(
 }
 
 void ImageBox::subClassUpdate(float time, bool check_cursor) {}
+
+bool ImageBox::subClassRenderInit(RendererBase & render)
+{
+    render.createTexture(m_texture_state, true);
+
+    return m_texture_state.m_render_id != 0;
+}

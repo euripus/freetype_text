@@ -418,7 +418,7 @@ void RendererBase::drawIndexed(uint32_t first_index, uint32_t num_indices, uint3
                         offset);
 }
 
-void RendererBase::createTexture(TextureState & tex) const
+void RendererBase::createTexture(TextureState & tex, bool is_empty) const
 {
     assert(tex.m_render_id == 0 && tex.m_type != TextureState::Type::TEXTURE_NOTYPE);
 
@@ -428,6 +428,20 @@ void RendererBase::createTexture(TextureState & tex) const
     glBindTexture(tex_type, tex.m_render_id);
 
     applySamplerState(tex);
+
+    if(is_empty)
+    {
+        GLint const internal_format =
+            g_texture_gl_formats[static_cast<uint32_t>(tex.m_format)].gl_internal_format;
+        uint32_t const input_format =
+            g_texture_gl_formats[static_cast<uint32_t>(tex.m_format)].gl_input_format;
+        uint32_t const input_type =
+            g_texture_gl_formats[static_cast<uint32_t>(tex.m_format)].gl_input_data_type;
+
+        glTexImage2D(GL_TEXTURE_2D, 0, internal_format, static_cast<GLsizei>(tex.m_width),
+                     static_cast<GLsizei>(tex.m_height), 0, input_format, input_type, nullptr);
+        tex.m_committed = true;
+    }
 
     glBindTexture(tex_type, 0);
 }

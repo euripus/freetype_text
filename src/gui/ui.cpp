@@ -80,6 +80,12 @@ bool UI::init(RendererBase & render)
     AtlasTex::UploadAtlasTexture(render, getUIImageAtlas());
     AtlasTex::UploadAtlasTexture(render, getFontImageAtlas());
 
+    for(auto & ptr: m_windows)
+    {
+        if(!ptr->renderInit(render))
+            return false;
+    }
+
     return true;
 }
 

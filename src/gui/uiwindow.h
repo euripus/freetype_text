@@ -19,6 +19,7 @@ public:
 
     void fillBuffers(RefToDrawData & draw_data) const;
     void update(float time, bool check_cursor);
+    bool renderInit(RendererBase & render);
 
     void        setCaption(std::string caption) { m_caption = std::move(caption); }
     std::string getCaption() const { return m_caption; }

@@ -40,7 +40,8 @@ class Window
     Light        m_light;
 
     // UI
-    UIWindow * m_win = nullptr;
+    UIWindow *     m_win            = nullptr;
+    TextureState * m_rendered_scene = nullptr;
 
     // Enviroment
     FileSystem m_fs;

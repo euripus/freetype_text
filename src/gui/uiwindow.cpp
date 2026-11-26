@@ -46,6 +46,18 @@ void UIWindow::update(float time, bool check_cursor)
     }
 }
 
+bool UIWindow::renderInit(RendererBase & render)
+{
+    if(m_root)
+        if(!m_root->renderInit(render))
+            return false;
+    if(m_background)
+        if(!m_background->renderInit(render))
+            return false;
+
+    return true;
+}
+
 void UIWindow::move(glm::vec2 const & new_origin)
 {
     m_pos = new_origin;

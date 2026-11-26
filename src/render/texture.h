@@ -98,12 +98,15 @@ struct Texture
         CPU_GPU_MEMORY
     };
 
-    MemoryState                   memory_state = MemoryState::NONE;
+    MemoryState                   memory_state = MemoryState::NONE;   // texture_state.m_committed
     tex::ImageData                image_data;
     std::array<tex::ImageData, 6> cube_map_faces;
-    TextureState                  texture_state;
-    bool                          is_cube_map = false;
+    // std::variant<ImageData, CubeFaces> image_data
+    TextureState texture_state;
+    bool         is_cube_map = false;   // texture_state.m_type == TEXTURE_CUBE
 
+    // static std::expected<Texture, Error> Load2D(std::string path, RendererBase const & render);
+    // LoadCubeMap
     bool loadImageDataFromFile(std::string const & fname, RendererBase const & render);
     bool loadImageDataFromFile(BaseFile const & file, RendererBase const & render);
     void loadImageData(RendererBase const & render);

@@ -22,6 +22,7 @@ private:
         std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads) const
     {}
     virtual void subClassUpdate(float time, bool check_cursor) {}
+    virtual bool subClassRenderInit(RendererBase & render) { return true; }
 
 public:
     Widget(WidgetDesc const & desc, UIWindow & owner);
@@ -30,6 +31,7 @@ public:
     void fillBuffers(RefToDrawData & draw_data) const;
     void update(float time, bool check_cursor);
     void move(glm::vec2 const & new_origin);
+    bool renderInit(RendererBase & render);
 
     // virtual & final - to prevent overriding in descendants
     virtual void addWidget(std::unique_ptr<Widget> widget) final;
