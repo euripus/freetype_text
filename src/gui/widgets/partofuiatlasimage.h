@@ -10,7 +10,7 @@ public:
 
     // Widget interface
 private:
-    void subClassUpdate(float time, bool check_cursor);
+    void subClassUpdate(double time, bool check_cursor) override;
 };
 
 #endif   // PARTOFUIATLASIMAGE_H

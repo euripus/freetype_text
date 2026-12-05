@@ -6,4 +6,4 @@ PartOfUIAtlasImageBox::PartOfUIAtlasImageBox(WidgetDesc const & desc, UIWindow &
     // int i = 0;
 }
 
-void PartOfUIAtlasImageBox::subClassUpdate(float time, bool check_cursor) {}
+void PartOfUIAtlasImageBox::subClassUpdate(double time, bool check_cursor) {}

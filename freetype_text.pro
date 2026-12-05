@@ -98,6 +98,7 @@ HEADERS +=  \
     src/render/renderer.h \
     src/render/texture.h \
     src/render/vertex_buffer.h \
+    src/res/controller.h \
     src/res/imagedata.h \
     src/scene_data.h \
     src/window.h

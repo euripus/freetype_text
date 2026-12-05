@@ -18,7 +18,7 @@ public:
     UIImageGroup const & getImageGroup() const { return *m_images; }
 
     void fillBuffers(RefToDrawData & draw_data) const;
-    void update(float time, bool check_cursor);
+    void update(double time, bool check_cursor);
     bool renderInit(RendererBase & render);
 
     void        setCaption(std::string caption) { m_caption = std::move(caption); }

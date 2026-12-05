@@ -24,7 +24,7 @@ class UI
 public:
     UI(FileSystem & fsys);
 
-    void       update(float time);
+    void       update(double time);
     void       resize(int32_t w, int32_t h) { m_screen_size = glm::ivec2{w, h}; }
     glm::ivec2 getScreenSize() const { return m_screen_size; }
 

@@ -35,7 +35,7 @@ Widget::Widget(WidgetDesc const & desc, UIWindow & owner)
         m_region_ptr = m_owner.getImageGroup().getImageRegion(m_region_name);
 }
 
-void Widget::update(float time, bool check_cursor)
+void Widget::update(double time, bool check_cursor)
 {
     for(auto & ch: m_children)
         ch->update(time, check_cursor);

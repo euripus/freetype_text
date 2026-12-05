@@ -19,7 +19,7 @@ void UIWindow::fillBuffers(RefToDrawData & draw_data) const
         m_root->fillBuffers(draw_data);
 }
 
-void UIWindow::update(float time, bool check_cursor)
+void UIWindow::update(double time, bool check_cursor)
 {
     if(m_size_updated)
     {

@@ -16,7 +16,7 @@ UI::UI(FileSystem & fsys)
     m_packer = std::make_unique<ChainsPacker>();
 }
 
-void UI::update(float time)
+void UI::update(double time)
 {
     for(auto & ptr: m_windows)
     {

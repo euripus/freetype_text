@@ -21,7 +21,7 @@ public:
 
 private:
     void subClassFillTextBuffer(ColorMap::ColoredTextBuffers & text) const override;
-    void subClassUpdate(float time, bool check_cursor) override;
+    void subClassUpdate(double time, bool check_cursor) override;
 
     RegionDataOfUITexture const * getRegionFromState(ButtonState state) const;
 

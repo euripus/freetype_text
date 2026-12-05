@@ -21,7 +21,7 @@ private:
     virtual void subClassFillTexturedQuads(
         std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads) const
     {}
-    virtual void subClassUpdate(float time, bool check_cursor) {}
+    virtual void subClassUpdate(double time, bool check_cursor) {}
     virtual bool subClassRenderInit(RendererBase & render) { return true; }
 
 public:
@@ -29,7 +29,7 @@ public:
     virtual ~Widget() = default;
 
     void fillBuffers(RefToDrawData & draw_data) const;
-    void update(float time, bool check_cursor);
+    void update(double time, bool check_cursor);
     void move(glm::vec2 const & new_origin);
     bool renderInit(RendererBase & render);
 

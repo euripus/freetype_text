@@ -17,6 +17,27 @@ ImageBox::ImageBox(WidgetDesc const & desc, UIWindow & owner)
     m_texture_state.m_sampler.t   = TextureState::Wrap::CLAMP_TO_EDGE;
 }
 
+ImageBox::~ImageBox()
+{
+    if(m_state_creator != nullptr)
+    {
+        m_state_creator->destroyTexture(m_texture_state);
+    }
+}
+
+bool ImageBox::loadImageDataFromFile(BaseFile const & file, RendererBase const & render)
+{
+    Texture tex;
+
+    if(!tex.loadImageDataFromFile(file, render))
+        return false;
+
+    m_texture_state = tex.texture_state;
+    m_state_creator = &render;
+
+    return true;
+}
+
 void ImageBox::subClassFillTexturedQuads(
     std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads) const
 {
@@ -35,10 +56,11 @@ void ImageBox::subClassFillTexturedQuads(
     pair.second = &m_texture_state;
 }
 
-void ImageBox::subClassUpdate(float time, bool check_cursor) {}
+void ImageBox::subClassUpdate(double time, bool check_cursor) {}
 
 bool ImageBox::subClassRenderInit(RendererBase & render)
 {
+    m_state_creator = &render;
     render.createTexture(m_texture_state, true);
 
     return m_texture_state.m_render_id != 0;

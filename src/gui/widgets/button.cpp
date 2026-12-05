@@ -12,7 +12,7 @@ Button::Button(WidgetDesc const & desc, UIWindow & owner)
     m_text_color = desc.text_color;
 }
 
-void Button::subClassUpdate(float time, bool check_cursor)
+void Button::subClassUpdate(double time, bool check_cursor)
 {
     if(check_cursor)
     {
