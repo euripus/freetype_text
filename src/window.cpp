@@ -52,6 +52,8 @@ Window::Window(int width, int height, char const * title)
     m_base_texture.texture_state.m_sampler.r   = TextureState::Wrap::REPEAT;
     m_base_texture.texture_state.m_sampler.s   = TextureState::Wrap::REPEAT;
     m_base_texture.texture_state.m_sampler.t   = TextureState::Wrap::REPEAT;
+
+    m_rendered_scene_controller.max_time = 5.0;
 }
 
 Window::~Window()
@@ -287,10 +289,17 @@ void Window::draw()
     // render to texture
     if(m_rendered_scene != nullptr && m_render_ptr->bindTextureAsFrameBuffer(m_rendered_scene))
     {
+        auto        animation_time = m_rendered_scene_controller.getControlTime(glfwGetTime());
+        float const angle_per_second =
+            360.0f / static_cast<int32_t>(m_rendered_scene_controller.max_time) + 1;
+        float current_angle = animation_time * angle_per_second;
+
         prj_mtx = glm::perspective(glm::radians(45.0f), 1.f, 0.1f, 100.0f);
         m_render_ptr->setMatrix(RendererBase::MatrixType::PROJECTION, prj_mtx);
-        mtx = glm::translate(glm::mat4(1.0f), {0.0f, 0.0f, -3.0f});
+        mtx = glm::mat4(1.0f);
+        mtx = glm::translate(mtx, {0.0f, 0.0f, -3.0f});
         mtx = glm::rotate(mtx, glm::radians(60.0f), {0.0f, 1.0f, 0.0f});
+        mtx = glm::rotate(mtx, glm::radians(current_angle), {0.0f, 1.0f, 0.0f});
         m_render_ptr->setMatrix(RendererBase::MatrixType::MODELVIEW, mtx);
 
         m_render_ptr->setClearColor(ColorMap::gray);

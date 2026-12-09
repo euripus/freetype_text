@@ -98,9 +98,9 @@ HEADERS +=  \
     src/render/renderer.h \
     src/render/texture.h \
     src/render/vertex_buffer.h \
-    src/res/controller.h \
     src/res/imagedata.h \
     src/scene_data.h \
+    src/utils/controller.h \
     src/window.h
 
 DISTFILES += \

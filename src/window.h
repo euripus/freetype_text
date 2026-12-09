@@ -9,7 +9,8 @@
 #include "input/input.h"
 #include "render/texture.h"
 #include "render/vertex_buffer.h"
-#include "src/gui/ui.h"
+#include "gui/ui.h"
+#include "utils/controller.h"
 
 struct GLFWvidmode;
 struct GLFWwindow;
@@ -42,6 +43,7 @@ class Window
     // UI
     UIWindow *     m_win            = nullptr;
     TextureState * m_rendered_scene = nullptr;
+    Controller     m_rendered_scene_controller;
 
     // Enviroment
     FileSystem m_fs;
