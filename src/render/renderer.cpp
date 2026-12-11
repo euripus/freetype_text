@@ -952,7 +952,7 @@ bool RendererBase::bindTextureAsFrameBuffer(TextureState * color_tex, TextureSta
         uint32_t const input_type =
             g_texture_gl_formats[static_cast<uint32_t>(color_tex->m_format)].gl_input_data_type;
 
-        bool needs_allocation = color_tex->m_render_id == 0;
+        bool const needs_allocation = color_tex->m_render_id == 0;
 
         loc_width  = color_tex->m_width;
         loc_height = color_tex->m_height;
@@ -996,7 +996,7 @@ bool RendererBase::bindTextureAsFrameBuffer(TextureState * color_tex, TextureSta
         uint32_t const input_type =
             g_texture_gl_formats[static_cast<uint32_t>(depth_tex->m_format)].gl_input_data_type;
 
-        bool needs_allocation = depth_tex->m_render_id == 0;
+        bool const needs_allocation = depth_tex->m_render_id == 0;
 
         loc_width  = depth_tex->m_width;
         loc_height = depth_tex->m_height;
@@ -1018,17 +1018,27 @@ bool RendererBase::bindTextureAsFrameBuffer(TextureState * color_tex, TextureSta
     }
     else
     {
+        bool const needs_allocation = m_custom_fbo_depth == 0 || m_custom_fbo_depth_width != loc_width
+                                      || m_custom_fbo_depth_height != loc_height;
+
         if(m_custom_fbo_depth == 0)
             glGenTextures(1, &m_custom_fbo_depth);
         glBindTexture(GL_TEXTURE_2D, m_custom_fbo_depth);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_R_TO_TEXTURE);
-        glTexParameteri(GL_TEXTURE_2D, GL_DEPTH_TEXTURE_MODE, GL_INTENSITY);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, static_cast<GLsizei>(loc_width),
-                     static_cast<GLsizei>(loc_height), 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+
+        if(needs_allocation)
+        {
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_COMPARE_MODE, GL_COMPARE_R_TO_TEXTURE);
+            glTexParameteri(GL_TEXTURE_2D, GL_DEPTH_TEXTURE_MODE, GL_INTENSITY);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT24, static_cast<GLsizei>(loc_width),
+                         static_cast<GLsizei>(loc_height), 0, GL_DEPTH_COMPONENT, GL_FLOAT, nullptr);
+
+            m_custom_fbo_depth_width  = loc_width;
+            m_custom_fbo_depth_height = loc_height;
+        }
         glFramebufferTexture2DEXT(GL_FRAMEBUFFER_EXT, GL_DEPTH_ATTACHMENT_EXT, GL_TEXTURE_2D,
                                   m_custom_fbo_depth, 0);
     }

@@ -156,9 +156,11 @@ private:
     std::vector<TextureSlot> m_texture_slots;
 
     // FBO
-    uint32_t m_default_fbo      = 0;
-    uint32_t m_custom_fbo       = 0;
-    uint32_t m_custom_fbo_depth = 0;
+    uint32_t m_default_fbo             = 0;
+    uint32_t m_custom_fbo              = 0;
+    uint32_t m_custom_fbo_depth        = 0;
+    uint32_t m_custom_fbo_depth_width  = 0;
+    uint32_t m_custom_fbo_depth_height = 0;
 
     uint32_t m_max_clip_planes = 0;
 

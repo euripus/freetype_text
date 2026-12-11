@@ -302,7 +302,7 @@ void Window::draw()
         mtx = glm::rotate(mtx, glm::radians(current_angle), {0.0f, 1.0f, 0.0f});
         m_render_ptr->setMatrix(RendererBase::MatrixType::MODELVIEW, mtx);
 
-        m_render_ptr->setClearColor(ColorMap::gray);
+        m_render_ptr->setClearColor(ColorMap::olive);
         m_render_ptr->clearColorBuffer();
         m_render_ptr->clearDepthBuffer();
 
