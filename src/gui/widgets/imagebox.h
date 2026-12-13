@@ -2,6 +2,7 @@
 #define IMAGEBOX_H
 
 #include "../widget.h"
+#include "../../utils/controller.h"
 
 class ImageBox : public Widget
 {
@@ -20,6 +21,7 @@ private:
 
     std::vector<TextureState> m_state_sequence;
     bool                      m_is_animated = false;
+    Controller                m_controller;
 
     void subClassFillTexturedQuads(
         std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads) const override;

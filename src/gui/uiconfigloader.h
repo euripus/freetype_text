@@ -2,6 +2,7 @@
 #define UICONFIGLOADER_H
 
 #include "../fs/file_system.h"
+#include "../utils/controller.h"
 #include "basic_types.h"
 #include "utils/texfont.h"
 #include <glm/glm.hpp>
@@ -40,21 +41,25 @@ struct FontDataDesc
 struct WidgetDesc
 {
     // json keys
-    static constexpr char const * sid_minimal_size     = "minimal_size";
-    static constexpr char const * sid_maximal_size     = "maximal_size";
-    static constexpr char const * sid_type             = "type";
-    static constexpr char const * sid_visible          = "visible";
-    static constexpr char const * sid_region_name      = "region_name";
-    static constexpr char const * sid_id_name          = "id_name";
-    static constexpr char const * sid_stretch          = "stretch";
-    static constexpr char const * sid_align_horizontal = "align_horizontal";
-    static constexpr char const * sid_align_vertical   = "align_vertical";
-    static constexpr char const * sid_font             = "font";
-    static constexpr char const * sid_font_size        = "font_size";
-    static constexpr char const * sid_text_color       = "text_color";
-    static constexpr char const * sid_static_text      = "static_text";
-    static constexpr char const * sid_text_horizontal  = "text_horizontal";
-    static constexpr char const * sid_children         = "children";
+    static constexpr char const * sid_minimal_size          = "minimal_size";
+    static constexpr char const * sid_maximal_size          = "maximal_size";
+    static constexpr char const * sid_type                  = "type";
+    static constexpr char const * sid_visible               = "visible";
+    static constexpr char const * sid_region_name           = "region_name";
+    static constexpr char const * sid_id_name               = "id_name";
+    static constexpr char const * sid_stretch               = "stretch";
+    static constexpr char const * sid_align_horizontal      = "align_horizontal";
+    static constexpr char const * sid_align_vertical        = "align_vertical";
+    static constexpr char const * sid_font                  = "font";
+    static constexpr char const * sid_font_size             = "font_size";
+    static constexpr char const * sid_text_color            = "text_color";
+    static constexpr char const * sid_static_text           = "static_text";
+    static constexpr char const * sid_text_horizontal       = "text_horizontal";
+    static constexpr char const * sid_children              = "children";
+    static constexpr char const * sid_file_list             = "file_list";
+    static constexpr char const * sid_animation_duration    = "animation_duration";
+    static constexpr char const * sid_animation_type        = "animation_type";
+    static constexpr char const * sid_offscreen_canvas_size = "offscreen_canvas_size";
 
     // constants
     static constexpr float MaxWidgetSize = static_cast<float>(std::numeric_limits<int>::max());
@@ -64,20 +69,24 @@ struct WidgetDesc
 
     static std::unique_ptr<Widget> GetWidgetFromDesc(WidgetDesc const & desc, UIWindow & owner);
 
-    glm::vec2   min_size    = {};
-    glm::vec2   max_size    = {MaxWidgetSize, MaxWidgetSize};
-    ElementType type        = ElementType::Unknown;
-    float       stretch     = 0.f;
-    bool        visible     = true;
-    std::string region_name = {};
-    std::string id_name     = {};
-    Align       horizontal  = Align::left;
-    Align       vertical    = Align::top;
-    std::string font_name   = {};
-    float       size        = 0.0f;
-    glm::vec4   text_color  = glm::vec4(0.f, 0.f, 0.f, 1.f);
-    std::string static_text = {};
-    Align       text_hor    = Align::left;
+    glm::vec2                min_size           = {};
+    glm::vec2                max_size           = {MaxWidgetSize, MaxWidgetSize};
+    ElementType              type               = ElementType::Unknown;
+    float                    stretch            = 0.f;
+    bool                     visible            = true;
+    std::string              region_name        = {};
+    std::string              id_name            = {};
+    Align                    horizontal         = Align::left;
+    Align                    vertical           = Align::top;
+    std::string              font_name          = {};
+    float                    size               = 0.0f;
+    glm::vec4                text_color         = glm::vec4(0.f, 0.f, 0.f, 1.f);
+    std::string              static_text        = {};
+    Align                    text_hor           = Align::left;
+    std::vector<std::string> file_list          = {};
+    float                    animation_duration = 0.f;
+    Controller::RepeatType   animation_type     = Controller::RepeatType::RT_WRAP;
+    glm::vec2                canvas_size        = {};
 };
 
 struct WindowDesc

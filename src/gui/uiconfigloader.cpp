@@ -236,6 +236,39 @@ static std::unique_ptr<Widget> GetWidgetFromJson(boost::json::object const & obj
         {
             desc.text_hor = WidgetDesc::GetAlignFromString(kvp.value().as_string());
         }
+        else if(kvp.key() == WidgetDesc::sid_file_list)
+        {
+            desc.file_list = boost::json::value_to<std::vector<std::string>>(kvp.value());
+        }
+        else if(kvp.key() == WidgetDesc::sid_animation_duration)
+        {
+            desc.animation_duration = static_cast<float>(kvp.value().as_double());
+        }
+        else if(kvp.key() == WidgetDesc::sid_animation_type)
+        {
+            std::string const loop_type = {kvp.value().as_string().data(), kvp.value().as_string().size()};
+
+            if(loop_type == "wrap")
+            {
+                desc.animation_type = Controller::RepeatType::RT_WRAP;
+            }
+            else if(loop_type == "clamp")
+            {
+                desc.animation_type = Controller::RepeatType::RT_CLAMP;
+            }
+            else if(loop_type == "cycle")
+            {
+                desc.animation_type = Controller::RepeatType::RT_CYCLE;
+            }
+        }
+        else if(kvp.key() == WidgetDesc::sid_offscreen_canvas_size)
+        {
+            std::vector<int32_t> vec;
+            vec = boost::json::value_to<std::vector<int32_t>>(kvp.value());
+
+            desc.canvas_size.x = static_cast<float>(vec[0]);
+            desc.canvas_size.y = static_cast<float>(vec[1]);
+        }
     }
 
     auto widg_ptr = WidgetDesc::GetWidgetFromDesc(desc, owner);

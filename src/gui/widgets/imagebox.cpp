@@ -7,14 +7,18 @@ ImageBox::ImageBox(WidgetDesc const & desc, UIWindow & owner)
 {
     m_texture_state.m_type        = TextureState::Type::TEXTURE_2D;
     m_texture_state.m_format      = TextureState::Format::R8G8B8A8;
-    m_texture_state.m_width       = 512;   // TODO: set texture size throughthout json config
-    m_texture_state.m_height      = 512;
+    m_texture_state.m_width       = desc.canvas_size.x;
+    m_texture_state.m_height      = desc.canvas_size.y;
     m_texture_state.m_gen_mips    = false;
     m_texture_state.m_sampler.max = TextureState::Filter::LINEAR;
     m_texture_state.m_sampler.min = TextureState::Filter::LINEAR;
     m_texture_state.m_sampler.r   = TextureState::Wrap::CLAMP_TO_EDGE;
     m_texture_state.m_sampler.s   = TextureState::Wrap::CLAMP_TO_EDGE;
     m_texture_state.m_sampler.t   = TextureState::Wrap::CLAMP_TO_EDGE;
+
+    m_controller.min_time    = 0.;
+    m_controller.max_time    = desc.animation_duration;
+    m_controller.repeat_type = desc.animation_type;
 }
 
 ImageBox::~ImageBox()
