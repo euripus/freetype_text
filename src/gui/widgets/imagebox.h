@@ -7,21 +7,28 @@
 class ImageBox : public Widget
 {
 public:
+    enum class ImageBoxType
+    {
+        StaticImage,
+        RenderCanvas,
+        AnimatedImage
+    };
+
     ImageBox(WidgetDesc const & desc, UIWindow & owner);
     ~ImageBox() override;
 
     void           setTextureState(TextureState tex_state) { std::swap(tex_state, m_texture_state); }
     TextureState * getTextureState() { return &m_texture_state; }
 
-    bool loadImageDataFromFile(BaseFile const & file, RendererBase const & render);
+    double getAnimationTme(double app_time) const;
 
 private:
-    TextureState         m_texture_state;
-    RendererBase const * m_state_creator = nullptr;
-
+    RendererBase const *      m_state_creator = nullptr;
+    TextureState              m_texture_state;
     std::vector<TextureState> m_state_sequence;
-    bool                      m_is_animated = false;
+    ImageBoxType              m_type = ImageBox::ImageBoxType::StaticImage;
     Controller                m_controller;
+    std::vector<std::string>  m_file_list;
 
     void subClassFillTexturedQuads(
         std::vector<std::pair<VertexBuffer, TextureState const *>> & textured_quads) const override;

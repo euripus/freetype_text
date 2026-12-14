@@ -288,7 +288,7 @@ void Window::draw()
     // render ui
 
     // render to texture
-    if(m_rendered_scene != nullptr && m_render_ptr->bindTextureAsFrameBuffer(m_rendered_scene))
+    /*if(m_rendered_scene != nullptr && m_render_ptr->bindTextureAsFrameBuffer(m_rendered_scene))
     {
         auto        animation_time   = m_rendered_scene_controller.getControlTime(glfwGetTime());
         float const angle_per_second = 360.0f / static_cast<int32_t>(m_rendered_scene_controller.max_time);
@@ -326,7 +326,7 @@ void Window::draw()
         m_render_ptr->setIdentityMatrix(RendererBase::MatrixType::PROJECTION);
         // m_render_ptr->unbindTexturesFromFrameBuffer();
         m_render_ptr->bindDefaultFbo();
-    }
+    }*/
 
     m_render_ptr->setClearColor(ColorMap::navy);
 

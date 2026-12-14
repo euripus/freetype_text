@@ -23,7 +23,7 @@ struct Controller
 
     // Conversion from application time units to controller time units.
     // Derived classes may use this in their update routines.
-    double getControlTime(double application_time)
+    double getControlTime(double application_time) const
     {
         double control_time = frequency * application_time + phase;
 
